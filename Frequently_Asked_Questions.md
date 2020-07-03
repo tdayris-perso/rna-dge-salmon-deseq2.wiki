@@ -108,7 +108,7 @@ An increase of the number of samples is directly linked with the number of diffe
 
 ## What is intra condition variability? Why does it raise my adjusted p-value?
 
-[Out-layers](images/conditions_2.png)
+![Out-layers](images/conditions_2.png)
 
 Here, the mean expression for the gene Gene1 for condition A is: `4`. The mean expression for the gene Gene2 for condition B is: `8.6`.
 
@@ -116,7 +116,7 @@ The mean expression in the two conditions are different, however, this differenc
 
 In conclusion, there is indeed a variation. This variation is due to one sample, rather than one condition. In that case, the adjusted P-Value will be high and considered as non-significant. We are *not* interested in the variability on *one sample*. We are interested in the variability of one global condition.
 
-[IntraClass Variability](images/conditions_1.png)
+![IntraClass Variability](images/conditions_1.png)
 
 
 Here, the mean expression for the gene Gene1 for condition A is: `4`. The mean expression for the gene Gene2 for condition B is: `8.6`.
