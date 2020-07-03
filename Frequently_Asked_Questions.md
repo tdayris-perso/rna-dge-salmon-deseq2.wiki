@@ -132,13 +132,10 @@ In conclusion, there is indeed a variation. This variation seems not related to 
 In this case, we have nested conditions. Let's imagine a tumor, which can be treated by either chemotherapy or surgery. We want to know which one perform better. For the last 1000 treated patients, you will find below the success rate of each of these methods:
 
 
-+---------------+----------------+--------------+---------------+
 | Treatment     | Nb. recoveries | Nb. failures | Recovery rate |
-+===============+================+==============+===============+
+| ------------- | -------------- | ------------ | ------------- |
 | Chemotherapy  | 761            | 239          | 76%           |
-+---------------+----------------+--------------+---------------+
 | Surgery       | 658            | 342          | 66%           |
-+---------------+----------------+--------------+---------------+
 
 
 It seems clear that the chemotherapy performs better than surgery.
