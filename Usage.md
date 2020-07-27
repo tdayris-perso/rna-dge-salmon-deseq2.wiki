@@ -61,5 +61,7 @@ This pipeline provides detailed report through the [snakemake reporting](https:/
 
 
 ```{sh}
-snakemake <previous arguments> --report <your_profile>.html
+snakemake <previous arguments> --report <your_profile>.html --config 'report=True'
 ```
+
+The `report=True` flag has to be added in the reporting step, and only while building reports. Otherwise, the pipeline won't work. This is due to the use of [`checkpoint`](https://snakemake.readthedocs.io/en/stable/snakefiles/rules.html?highlight=checkpoint#data-dependent-conditional-execution) in the workflow.
