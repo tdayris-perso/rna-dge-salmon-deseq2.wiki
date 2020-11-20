@@ -33,7 +33,7 @@ Please find below some usage examples:
     python3.7 /path/to/rna-dge-salmon-deseq2/scripts/prepare_config.py /path/to/gtf/annotation/
 
     # Test this pipeline
-    pytest -vv /path/to/rna-dge-salmon-deseq2/scripts/prepare_config.
+    pytest -vv /path/to/rna-dge-salmon-deseq2/scripts/prepare_config.py
 
 
 ### `design.tsv`
@@ -61,58 +61,35 @@ Note: a GTF formatted genome annotation is required, since we start from a salmo
 
 This is a [yaml](https://en.wikipedia.org/wiki/YAML) file. The following keys are required (in any order):
 
-
-    # A list of paths to cold storage mount points:
-    cold_storage:
-    - ' '
-
-    # A single path to this configuration file
-    config: /path/to/config.yaml
-
-    # A Single path to the design file (see content below)
-    design: /other/path/to/design.tsv
-
-    # A hash table in which {key: value} equals {model_name: statistical formula}
-    # Multiple models may be passed as well as a single one
-    models:
-      Model1: ~Factor1
-      Model2: ~Factor2
-      ComplexModel: ~Factor1*Factor2
-
-    # A hash table with extra parameters for each step of the pipeline
+    cold_storage:  A list of path which are not open for intensive IO process
+    config: Path to configuration file
+    design: Path to design file
+    singularity_docker_image:  Miniconda image
+    threads: Maximum number of threads used
+    workdir: Path to working directory
     params:
-      DESeq2_estimateDispersions_extra: fitType='local', quiet=FALSE
-      DESeq2_estimateSizeFactors_extra: type='ratio', quiet=FALSE
-      DESeq2_nbinomWaldTest_extra: quiet=FALSE
-      DESeq2_rlog_extra: blind=FALSE, fitType=NULL
-      DESeq2_vst_extra: blind=FALSE, fitType=NULL
-      copy_extra: --verbose
-      limmaquickpca2go_extra: organism = "Hs", pca_ngenes=100, loadings_ngenes=90
-      pcaexplorer_distro_expr: plot_type='density'
-      pcaexplorer_pair_corr: use_subset=TRUE, log=FALSE
-      pcaexplorer_pcacorrs: pc=1
-      pcaexplorer_scree: type='pev', pc_nr=10
-      tximport_extra: type='salmon', ignoreTxVersion=TRUE, ignoreAfterBar=TRUE
-      use_rlog: true
+      DESeq2_extra:  Optional parameters for DESeq2::DESeq2 function
+      copy_extra:  Extra parameters for bash copy
+      limmaquickpca2go_extra:  Optional parameters for pcaExplorer::limmaquickpca2go
+      pca_axes_depth:  Number of axes to plot in PCA
+      pcaexplorer_distro_expr: Optional parameters for pcaExplorer::distro_expr
+      pcaexplorer_pair_corr:  Extra parameters for pcaExplorer pairwise correlation plot
+      pcaexplorer_pcacorrs:  PCA axe on which to search for factor correlations
+      pcaexplorer_scree:  Extra parameters for pcaExplorer pcascree
+      tximport_extra:  Extra parameters for tximport
 
-    # A path to the GTF file
+    pipeline:
+      additional_figures:  whether to plot additional figures or not
+      deseq2: whether to run deseq2 controles
+      gseaapp:  whether to subset the results of DESeq2
+      multiqc: whether to run multiqc or not
+      pca_explorer: whether to run pcaExplorer or not
     ref:
-      gtf: /home/tdayris/Documents/Developments/rna-dge-salmon-deseq2/test/annotation.chr21.gtf
+      gtf: Path to a GTF file
 
-    # Singularity/Docker image in which to run the pipeline
-    singularity_docker_image: docker://continuumio/miniconda3:4.4.10
-
-    # Maximum number of threads used in this pipeline for each single step
-    # (as for now, most of the DESeq2 steps are single threaded)
-    threads: 1
-
-    # Alpha and fold change thresholds as single int/floats
     thresholds:
-      alpha_threshold: 0.05
-      fc_threshold: 1.0
-
-    # Single path to the working directory
-    workdir: .
+      alpha_threshold:  Alpha risk thresholds in plots
+      fc_threshold:  Fold change thresholds in plots
 
 
 ## Detailed content of the `design.tsv`

@@ -14,6 +14,16 @@ You should not. I am very happy to improve myself, this code, and to help you ge
 
 You can open an issue, or fork this git repository, and make your own path. You are likely to have very good reasons to do so. Who knows, maybe you'll make a pull request?
 
+## Slurm : partition time limit error
+
+This error is not related to the pipeline itself, but with your use of Snakemake. This issue is raised because too much time was required for the queue you specified.
+
+Your command line looks like : `--qsub --time={resources.time} --mem={resources.mem_mb}`
+
+The time provided by the pipeline through the argument `--time` is too high for the queue YOU specified. Your command line should look like: `--qsub --time={resources.time} --mem={resources.mem_mb} -p mediumq`
+
+Or else, you could use a profile! Snakemake profile allows to choose automatically the best queue! If you are in Gustave Roussy Institute, then look at: [slurm](https://github.com/tdayris-perso/slurm).
+
 # Frequently asked questions by my fellow biologists on this pipeline
 
 ## What are the differences between p-values, adjusted p-values, and q-values?
