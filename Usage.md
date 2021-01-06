@@ -1,67 +1,60 @@
-# Usage
+# Complete black-box
 
-## Local usage
-
-Here is your command line:
-
-```{sh}
-snakemake
-```
-
-Yes. Nothing more as long as you have [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/), [MultiQC](https://multiqc.info/), and [Salmon](https://salmon.readthedocs.io/en/latest/) in you `PATH`.
-
-However, conda provides an efficient way to dynamically build virtual environments and to double check your tool versions, that's why we recommend:
+Use: `bash /path/to/rna-dge-salmon-deseq2/run.sh`. You'll see, it's magic.
+On GR's Flamingo, just copy paste:
 
 ```{sh}
-snakemake --use-conda
+bash -i /mnt/beegfs/pipelines/rna-dge-salmon-deseq2/pipeline/rna-dge-salmon-deseq2/run.sh
 ```
 
-And if you want to be sure that your OS is not interfering with your run, then use:
+Wow! Such a pipeline! Many time to wait! Good time for a coffee break!
+
+
+# Automatic (Gencode's GRCh38)
+
+You have red and followed the one-line installation-command, and have a dedicated environment for this pipeline. We want to activate it, and launch the analysis.
+
+You have your reads quantified with salmon in your current directory ? You have your experimental design named `exp-design.tsv` under TSV format with the column `Sample_id` ? Your reference condition is named `A` while your testing condition is named `B` within a column called `Condition` in your design file ? You're ready for the *grand tour*!
 
 ```{sh}
-snakemake --use-conda --use-singularity
+conda activate rna-dge-salmon-deseq2
+python3 ${DGE_LAUNCHER} flamingo
 ```
 
-I won't detail more of the Snakemake possibilities, please see [their documentation](https://snakemake.readthedocs.io/en/stable/executable.html). However, many users like the following:
+Yes dear, that's all. You wanted a single-line launcher ? You have it.
+
+## Semi-Automatic (Change your reference genome)
+
+Okay, okay, maybe you have a real and meaningful RNA-Seq analysis to run. Then read the help available at:
 
 ```{sh}
-snakemake --use-conda --use-singularity --reason --printshellcmds
+conda activate rna-dge-salmon-deseq2
+GTF="/path/to/annotation.gtf"
+export GTF
+python3 ${DGE_LAUNCHER} flamingo --help
 ```
 
-With these supplementary arguments, you will have the executed command lines printed to your STDOUT, and each rule will give you the reason why it is being executed. Nice, isn't it ?
+You can choose your salmon directory, your analysis design and your models to analyze. Yes, you're right! This is still a single-line launcher. You have three parameters to fill, I know you can do it!
 
-## PBS Torque
+## Manual (Full custom analysis)
 
-In addition to the previous arguments, one might want to use this pipeline on a PBS Torque cluster.
+You have red and followed the one-line-for-all installation command, and have a dedicated environment for this pipeline. We want to activate it, and launch the analysis.
+
+The pipeline is shipped with a launcher:
 
 ```{sh}
-snakemake --cluster " qsub -l walltime=00:{resources.time_min}:00,nodes=1:ppn={threads},mem={resources.mem_mb}mb -V " --use-conda --use-singularity --reason --printshellcmds --jobs 20  --restart-times 3
+conda activate rna-dge-salmon-deseq2
+python3 ${DGE_LAUNCHER} --help
 ```
 
-## Slurm
+Four options are available:
 
-In addition to the previous arguments, one might want to use this pipeline on a Slurm cluster.
+| Subcommand | Purpose                                                |
+| ---------- | ------------------------------------------------------ |
+| config     | Prepare your config file                               |
+| design     | Prepare your design file                               |
+| snakemake  | Run the pipeline with YOUR parameters                  |
+| report     | Build a report based on your previous run              |
+| flamingo   | Ignore this. It is here for automated pipeline launch. |
 
-```{sh}
-snakemake --cluster " sbatch --mem={resources.mem_mb}M --cpus-per-task={threads} --time={resources.time_min} " --use-conda --use-singularity --reason --printshellcmds --jobs 20  --restart-times 3
-```
-
-## Profiles
-
-Use the Snakemake profiles if you have one that suits you:
-
-```{sh}
-snakemake --profile <your_profile>
-```
-
-
-## Report
-
-This pipeline provides detailed report through the [snakemake reporting](https://snakemake.readthedocs.io/en/stable/snakefiles/reporting.html#reports) argument:
-
-
-```{sh}
-snakemake <previous arguments> --report <your_profile>.html --config 'report=True'
-```
-
-The `report=True` flag has to be added in the reporting step, and only while building reports. Otherwise, the pipeline won't work. This is due to the use of [`checkpoint`](https://snakemake.readthedocs.io/en/stable/snakefiles/rules.html?highlight=checkpoint#data-dependent-conditional-execution) in the workflow.
+At each step, use `--help` to have a dedicated list of options, alongside with examples.

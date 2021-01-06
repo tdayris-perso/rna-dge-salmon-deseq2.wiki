@@ -1,4 +1,24 @@
-# Installation
+# Complete black-box
+
+If you feel like installing this pipeline is too long, and you're on GR's Flamingo, then you can feel lucky. Because there is a full magic method to run this pipeline! This is called "Complete black-box".
+
+Just skip installation process. Copy/pasting one single command line can be hard. Jump on the [Complete black-box](https://github.com/tdayris-perso/rna-dge-salmon-deseq2/wiki/Usage#complete-black-box) usage section.
+
+# Installation on Flamingo, the GR's computing cluster
+
+No installation is required. Everything is shipped, cloned, downloaded and pre-indexed for you.
+
+However, you might have noticed that we do not have any common conda repository that is both shareable and up-to-date. Do not worry, the following command line is THE ONLY ONE you will have to do to make this pipeline ready on Flamingo:
+
+```{sh}
+conda env create -f /mnt/beegfs/pipelines/rna-dge-salmon-deseq2/pipeline/rna-dge-salmon-deseq2/envs/workflow_flamingo.yaml
+```
+
+Yep, that's it! You're done with all installation and setup! Go directly to the page explaining how to use the rna-dge-salmon-deeq2 pipeline!
+
+You won't have to run this line anymore.
+
+# Manual installation on your local machine
 
 ## Install conda
 
@@ -33,14 +53,16 @@ git clone https://github.com/tdayris-perso/rna-dge-salmon-deseq2.git
 
 ## Install Snakemake pre-requisites within Conda
 
-We are going to use Python 3.8. No other options. Forget about python 2.7, it will be dropped out of support before 2020'. In [rna-dge-salmon-deseq2](https://github.com/gustaveroussy/rna-dge-salmon-deseq2), we use [formatted strings](https://docs.python.org/3/library/stdtypes.html#printf-style-string-formatting) available at python 3.6. It is not excluded that further development will include python 3.7 exclusive behaviors. Go for latest python !
+We are going to use Python 3.8. No other options. Forget about python 2.7, it will be dropped out of support before 2020'. In [rna-dge-salmon-deseq2](https://github.com/gustaveroussy/rna-dge-salmon-deseq2), we use [formatted strings](https://docs.python.org/3/library/stdtypes.html#printf-style-string-formatting) available at python 3.6. It is not excluded that further development will include python 3.9 exclusive behaviors. Go for latest python !
 
-A yaml description of all dependencies is embedded with this work flow under `envs/workflow.yaml`. Install all dependencies with:
+A [yaml](https://en.wikipedia.org/wiki/YAML) description of all dependencies is embedded with this work flow under `envs/workflow_local.yaml`. **Edit this file with expected paths.**
+
+Install all dependencies with:
 
 ```{sh}
-conda env create --file envs/workflow.yaml
+conda env create --file envs/workflow_local.yaml
 ```
 
-In which `python`, `datrie`, `snakemake`, `pandas` and `git` are non-optional and essential. `Pytest`, is used to perform unit-testing. Finally, `jinja2`, `pygraphviz`, `flask`, `openssl`, `zlib`, and `networkx` are here to handle dynamic snakemake's reporting.
+In which `python`, `datrie`, `snakemake`, `pandas`, `singularity` and `git` are non-optional and essential. `Pytest`, is used to perform unit-testing. Then, `jinja2`, `pygraphviz`, `flask`, `openssl`, `zlib`, and `networkx` are here to handle dynamic snakemake's reporting. `ipython`, `bashlex`, `black` are here for development purpose and file edition.
 
 Every single time you will use this pipeline, you have to activate that conda environment. The activation command will not be repeated everywhere in this wiki, so please, don't forget it!

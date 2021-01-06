@@ -8,8 +8,8 @@ Two configuration files are required for this pipeline:
 We suggest that you use provided scripts to build configuration files, and then modify them if needed. Most of the time, these scripts will be enough for you.
 Just look at:
 
-    - `prepare_config.py`
-    - `prepare_design.py`
+    - `rna-dge-salmon-deseq2.py config --help`
+    - `rna-dge-salmon-deseq2.py design --help`
 
 However, if you want to, you can build them manually: every single part of these files are described below.
 
@@ -17,42 +17,42 @@ However, if you want to, you can build them manually: every single part of these
 
 ### `config.yaml`
 
-Use `prepare_config.py`, located in the folder `scripts`, to automatically build the `config.yaml` file. It is a command line interfaced python 3 script, which you'll be able to run as soon as you activated the provided conda environment.
+Use `rna-dge-salmon-deseq2.py`, located in the main folder, to automatically build the `config.yaml` file. It is a command line interfaced python 3 script, which you'll be able to run as soon as you activated the provided conda environment.
 
 
     # Activate conda environment
     conda activate rna-dge-salmon-deseq2
 
     # Get help about command line arguments
-    python3 /path/to/rna-dge-salmon-deseq2/scripts/prepare_config.py -h
+    python3.8 /path/to/rna-dge-salmon-deseq2/rna-dge-salmon-deseq2.py config --help
 
 Please find below some usage examples:
 
 
     # Whole pipeline
-    python3.7 /path/to/rna-dge-salmon-deseq2/scripts/prepare_config.py /path/to/gtf/annotation/
+    python3 /path/to/rna-dge-salmon-deseq2/rna-dge-salmon-deseq2.py config /path/to/gtf/annotation/
 
-    # Test this pipeline
-    pytest -vv /path/to/rna-dge-salmon-deseq2/scripts/prepare_config.py
+    # Test this script
+    make config-tests
 
 
 ### `design.tsv`
 
-Use `prepare_design.py`, located in the folder `scripts`, to automatically build the `design.tsv` file. It is a command line interfaced python 3 script, which you'll be able to run as soon as you activated the provided conda environment.
+Use `rna-dge-salmon-deseq2.py`, located in the main folder, to automatically build the `design.tsv` file. It is a command line interfaced python 3 script, which you'll be able to run as soon as you activated the provided conda environment.
 
 
     # Activate conda environment
     conda activate rna-dge-salmon-deseq2
 
     # Get help about command line arguments
-    python3 /path/to/rna-dge-salmon-deseq2/scripts/prepare_design.py -h
+    python3.8 /path/to/rna-dge-salmon-deseq2/rna-dge-salmon-deseq2.py design --help
 
 
 Please find below some usage examples:
 
 
     # Single ended reads example:
-    python3.7 /path/to/rna-dge-salmon-deseq2/scripts/prepare_design.py /path/to/salmon/quant/results/
+    python3.8 /path/to/rna-dge-salmon-deseq2/rna-dge-salmon-deseq2.py design /path/to/salmon/quant/results/
 
 
 ## Detailed content of the `config.yaml`
@@ -61,35 +61,42 @@ Note: a GTF formatted genome annotation is required, since we start from a salmo
 
 This is a [yaml](https://en.wikipedia.org/wiki/YAML) file. The following keys are required (in any order):
 
-    cold_storage:  A list of path which are not open for intensive IO process
-    config: Path to configuration file
+    cold_storage:
+      - Path to cold storage mount point n°1
+      - Path to cold storage mount point n°2
+      - ...
+    config: Path to this config file
     design: Path to design file
-    singularity_docker_image:  Miniconda image
-    threads: Maximum number of threads used
-    workdir: Path to working directory
+    models:
+      <Comparison_name>:
+        denominator: Reference condition
+        factor: Column in the experimental design file (for plotting convenience)
+        formula: R statistical formula (used in DESeq2)
+        numerator: Tested condition
     params:
-      DESeq2_extra:  Optional parameters for DESeq2::DESeq2 function
-      copy_extra:  Extra parameters for bash copy
-      limmaquickpca2go_extra:  Optional parameters for pcaExplorer::limmaquickpca2go
-      pca_axes_depth:  Number of axes to plot in PCA
-      pcaexplorer_distro_expr: Optional parameters for pcaExplorer::distro_expr
-      pcaexplorer_pair_corr:  Extra parameters for pcaExplorer pairwise correlation plot
-      pcaexplorer_pcacorrs:  PCA axe on which to search for factor correlations
-      pcaexplorer_scree:  Extra parameters for pcaExplorer pcascree
-      tximport_extra:  Extra parameters for tximport
-
+      DESeq2_extra: Extra parameters for `DESeq2::Deseq2()`
+      copy_extra: Extra parameters for bash `cp`
+      limmaquickpca2go_extra: Extra parameters for `pcaexplorer::limmaquickpca2go()`
+      pca_axes_depth: Maximum number of PCA axes to plot.
+      pcaexplorer_distro_expr: Extra parameters for `pcaexplorer::distro_expr()`
+      pcaexplorer_pair_corr: Extra parameters for `pcaexplorer::pair_corr()`
+      pcaexplorer_pcacorrs: Extra parameters for `pcaexplorer::pcacorrs()`
+      pcaexplorer_scree: Extra parameters for `pcaexplorer::pcascree()`
+      tximport_extra: Extra parameters for `tximport::tximport()`
     pipeline:
-      additional_figures:  whether to plot additional figures or not
-      deseq2: whether to run deseq2 controles
-      gseaapp:  whether to subset the results of DESeq2
-      multiqc: whether to run multiqc or not
-      pca_explorer: whether to run pcaExplorer or not
+      additional_figures: Plot additional figures, or don't
+      deseq2: Run DESeq2, or don't
+      gseaapp: Subset and prepare TSV files for GSEAapp, or don't.
+      multiqc: Run MultiQC with additional integrated figures, or don't.
+      pca_explorer: Run PCA-Explorer ... Or don't.
     ref:
       gtf: Path to a GTF file
-
+    singularity_docker_image: Used docker/singularity image (must contain conda)
+    threads: Maximum number of threads used
     thresholds:
-      alpha_threshold:  Alpha risk thresholds in plots
-      fc_threshold:  Fold change thresholds in plots
+      alpha_threshold: Alpha risk threshold on DESeq2 plots
+      fc_threshold: Fold change threshold on DESeq2 plots
+    workdir: Path to working directory
 
 
 ## Detailed content of the `design.tsv`
