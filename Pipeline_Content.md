@@ -59,6 +59,15 @@ Citation:
 *   Blighe, K, S Rana, and M Lewis. 2018. [“EnhancedVolcano: Publication-ready volcano plots with enhanced colouring and labeling.”](https://github.com/kevinblighe/EnhancedVolcano).
 
 
+### Bioinfokit
+
+[Bioinfokit](https://github.com/reneshbedre/bioinfokit) is a python library designed to perform many graphs and usual processes in bioinformatics.
+
+Citation:
+
+*   Renesh Bedre.(2020, July 29). [bioinfokit: Bioinformatics data analysis and visualization toolkit](https://github.com/reneshbedre/bioinfokit). Zenodo. [doi](http://doi.org/10.5281/zenodo.3965241)
+
+
 ### Snakemake
 
 [Snakemake](https://snakemake.readthedocs.io) is a pipeline/workflow manager written in python. It is used to handle the tools interaction, dependencies, command lines and cluster reservation. It is the skeleton of this pipeline. This pipeline is powered by the [Snakemake-Wrappers](https://snakemake-wrappers.readthedocs.io), the [Snakemake Workflows](https://github.com/snakemake-workflows), and the [conda](https://anaconda.org) project.
